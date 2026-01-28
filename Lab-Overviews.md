@@ -6,5 +6,5 @@ The lab then expands into deploying and securing services within the DMZ, specif
 
 # Lab 02 || Timezones and Logging
 
-Issues:\
+Issues:
 * While trying to establish connectivity from mgmt01-alex to log01-alex, I came across some issues. Even though I tested to see if mgmt01 could reach the interface for the DMZ, I tried adding rules in the VyOS firewall for routing. I came across a lot of outdated commands and methods for routing in the firewall, till I remembered that we routed rw01 to web01 on rw01. So, following the same steps for that, I added a route from mgmt01 to log01. That didn't work for me, so I did it at the command line level using nmcli.
