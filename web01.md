@@ -6,7 +6,7 @@ For this lab, basic network and system configuration was done. New user added, p
 
 We started off by making sure the interface was set to the right zone, the DMZ. Next was some basic configuration setting up the hostname, sudo user, and network configuration:
 
-'''
+```
 #Command to change the hostname of the machine
 hostnamectl set-hostname <enter hostname>
 
@@ -21,16 +21,16 @@ usermod -aG <group> <username>
 
 #Command to open a GUI to change the network configuration
 nmtui
-'''
+```
 
 Following the initial configuration of the web server, we configured NAT and DNS forwarding on fw01 for web01. Then httpd <web server> was installed if it wasn't already and make sure it was enabled at bootup and started:
 
-'''
+```
 #Command to run installations on Rocky Linux. If you are installing multiple things, add a space in between to install them in one go.
 sudo dnf install <what you are installing>
 
 #Command to manage services. 
 systemctl <enable, disable, start, stop> <service>
-'''
+```
 
 Finally, we checked for connectivity by navigating to the web server from rw01 and ran a test to see if log was, well, receiving logs.
