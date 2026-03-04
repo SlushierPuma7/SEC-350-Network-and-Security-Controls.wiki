@@ -33,4 +33,11 @@ sudo dnf install <what you are installing>
 systemctl <enable, disable, start, stop> <service>
 ```
 
+Additionally, the firewall needed to be configured to allow ports 870 and 514 TCP and the services http/https through the firewall:
+```
+#Command to change firewall rules and configuration
+sudo firewall-cmd --permanent --add-port=<80/514>/TCP
+Sudo firewall-cmd --permanet --add-service=<htt/https>
+sudo firewall-cmd --reload or restart
+```
 Finally, we checked for connectivity by navigating to the web server from rw01 and ran a test to see if log was, well, receiving logs.
