@@ -41,3 +41,11 @@ Sudo firewall-cmd --permanet --add-service=<htt/https>
 sudo firewall-cmd --reload or restart
 ```
 Finally, we checked for connectivity by navigating to the web server from rw01 and ran a test to see if log was, well, receiving logs.
+
+# Lab 02 || Timezone & Logging
+Same thing as rw01, the rsyslog.conf file needs to be edited to change the timezone/offset information to show more fidelity. Next, the client config for rsyslog needs to be changed so that authentication events are forwarded to the log server. A frowarding rule needs to be added to rsyslog.conf:
+```
+#Forwarding rule
+auth,authpriv.*    @@192.168.1.50:514 (Your IP and port)
+```
+To test this, ssh into web01 from rw01 and make sure to fail the password attempt a few times. This is also stated in rw01.
