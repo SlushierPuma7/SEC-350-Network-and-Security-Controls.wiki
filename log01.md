@@ -36,3 +36,17 @@ Also, the rsyslog files need to be configured to recieve syslog reports over por
 <img width="642" height="308" alt="image" src="https://github.com/user-attachments/assets/62ca1bce-1726-4567-8a95-f84a06ee357e" />
 
 Finally, a test to make sure log was recieving logs was to use web01 and a command called logger and on log01, listening to /var/log/messages using tail -f.
+
+# Lab 02 || Timezones & Logging
+Similar to rw01, the timezone information was updated to use high-precision timestamps, and the file is located in the same area as rw01. Next we backed out of the changes made and create a custom drop-in config file. The code for this cna be seen below:
+```
+module(load="imudp")
+input(type="imudp" port="514" ruleset="RemoteDevice")
+template(name="DynFile" type="string"
+	string="/var/log/remote-syslog/%HOSTNAME%/%$YEAR%.%$MONTH%.%$DAY%.%PROGRAMNAME%.log"
+)
+ruleset(name="RemoteDevice"){
+	action(type="omfile" dynaFile="DynFile")
+}
+```
+The file needs to be saved to /etc/rsyslog.d/ and needs to have a file extension of .conf. After this, rsyslog needs to be restarted.
