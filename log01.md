@@ -50,3 +50,6 @@ ruleset(name="RemoteDevice"){
 }
 ```
 The file needs to be saved to /etc/rsyslog.d/ and needs to have a file extension of .conf. After this, rsyslog needs to be restarted.
+
+# Lab 03 || Segmentation
+Log01 is going bye-bye. It is getting recycled.
