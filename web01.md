@@ -49,3 +49,6 @@ Same thing as rw01, the rsyslog.conf file needs to be edited to change the timez
 auth,authpriv.*    @@192.168.1.50:514 (Your IP and port)
 ```
 To test this, ssh into web01 from rw01 and make sure to fail the password attempt a few times. This is also stated in rw01.
+
+# Lab 03 || Segmentation
+Only thing done was removing the rsyslog configrations from /etc/ryslog.d since log01 is no more.
